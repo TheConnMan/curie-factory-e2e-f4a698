@@ -9,7 +9,7 @@ LENGTH_TO_METERS = {
     "ft": 0.3048,
 }
 
-TEMPERATURE = {"c", "f"}
+TEMPERATURE = {"c", "f", "k"}
 
 
 class UnknownUnit(ValueError):
@@ -38,6 +38,14 @@ def convert(value: float, src: str, dst: str) -> float:
 def _convert_temperature(value: float, src: str, dst: str) -> float:
     if src == dst:
         return value
-    if src == "c":
-        return value * 9 / 5 + 32
-    return (value - 32) * 5 / 9
+    if src == "f":
+        celsius = (value - 32) * 5 / 9
+    elif src == "k":
+        celsius = value - 273.15
+    else:
+        celsius = value
+    if dst == "f":
+        return celsius * 9 / 5 + 32
+    if dst == "k":
+        return celsius + 273.15
+    return celsius
